@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GramPay – Offline Digital Wallet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2c7be5;
+      --success: #1cc88a;
+      --danger: #e74a3b;
+      --dark: #2f2f2f;
+      --light: #f8f9fc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #2c7be5, #1cc88a);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app {
+      width: 360px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    header span {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .balance {
+      padding: 20px;
+      text-align: center;
+      background: var(--light);
+    }
+
+    .balance h2 {
+      font-size: 14px;
+      color: gray;
+    }
+
+    .balance p {
+      font-size: 28px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-around;
+      padding: 20px;
+    }
+
+    .action-btn {
+      width: 90px;
+      height: 90px;
+      border-radius: 15px;
+      background: var(--light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .action-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .action-btn i {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .action-btn span {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status {
+      padding: 15px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .offline { color: var(--danger); }
+    .online { color: var(--success); }
+
+    .transactions {
+      padding: 15px;
+    }
+
+    .transactions h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .txn {
+      background: var(--light);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 11px;
+      background: var(--light);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>GramPay</h1>
+      <span>Offline-First Digital Wallet</span>
+    </header>
+
+    <div class="balance">
+      <h2>Available Balance</h2>
+      <p>₹ <span id="balance">1500</span></p>
+    </div>
+
+    <div class="actions">
+      <div class="action-btn" onclick="sendMoney()">
+        <i>💸</i>
+        <span>Send</span>
+      </div>
+      <div class="action-btn" onclick="receiveMoney()">
+        <i>📥</i>
+        <span>Receive</span>
+      </div>
+      <div class="action-btn" onclick="syncWallet()">
+        <i>🔄</i>
+        <span>Sync</span>
+      </div>
+    </div>
+
+    <div class="status">
+      Status: <strong id="netStatus" class="offline">Offline Mode</strong>
+    </div>
+
+    <div class="transactions">
+      <h3>Recent Transactions</h3>
+      <div id="txnList"></div>
+    </div>
+
+    <footer>
+      Powered by Secure Offline Ledger
+    </footer>
+  </div>
+
+  <script>
+    let balance = 1500;
+    let online = false;
+
+    function updateStatus() {
+      const status = document.getElementById('netStatus');
+      if (online) {
+        status.textContent = 'Online & Synced';
+        status.className = 'online';
+      } else {
+        status.textContent = 'Offline Mode';
+        status.className = 'offline';
+      }
+    }
+
+    function sendMoney() {
+      if (balance < 100) return alert('Insufficient balance');
+      balance -= 100;
+      document.getElementById('balance').textContent = balance;
+      addTxn('Sent', 100);
+    }
+
+    function receiveMoney() {
+      balance += 200;
+      document.getElementById('balance').textContent = balance;
+      addTxn('Received', 200);
+    }
+
+    function syncWallet() {
+      online = !online;
+      updateStatus();
+      if (online) alert('Wallet synced successfully');
+    }
+
+    function addTxn(type, amount) {
+      const txn = document.createElement('div');
+      txn.className = 'txn';
+      txn.innerHTML = `<span>${type}</span><span>₹${amount}</span>`;
+      document.getElementById('txnList').prepend(txn);
+    }
+
+    updateStatus();
+  </script>
+</body>
+</html>
