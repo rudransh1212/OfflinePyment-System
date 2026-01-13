@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,7 +35,7 @@
       background: white;
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
     }
 
     header {
@@ -59,6 +60,29 @@
       text-align: center;
       background: var(--light);
     }
+
+    /* Sync animation */
+    .syncing {
+      animation: rotate 1s linear infinite;
+      color: var(--primary);
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .sync-text {
+      font-size: 12px;
+      margin-top: 6px;
+      color: var(--primary);
+    }
+
 
     .balance h2 {
       font-size: 14px;
@@ -111,8 +135,13 @@
       font-size: 13px;
     }
 
-    .offline { color: var(--danger); }
-    .online { color: var(--success); }
+    .offline {
+      color: var(--danger);
+    }
+
+    .online {
+      color: var(--success);
+    }
 
     .transactions {
       padding: 15px;
@@ -141,6 +170,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="app">
     <header>
@@ -151,7 +181,20 @@
     <div class="balance">
       <h2>Available Balance</h2>
       <p>₹ <span id="balance">1500</span></p>
+
+      <input id="phoneInput" type="tel" placeholder="Enter phone number" style="
+    margin-top: 10px;
+    padding: 8px;
+    width: 80%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 12px;
+  " />
+
     </div>
+
+
+
 
     <div class="actions">
       <div class="action-btn" onclick="sendMoney()">
@@ -163,9 +206,10 @@
         <span>Receive</span>
       </div>
       <div class="action-btn" onclick="syncWallet()">
-        <i>🔄</i>
-        <span>Sync</span>
+        <i id="syncIcon">🔄</i>
+        <span id="syncLabel">Sync</span>
       </div>
+
     </div>
 
     <div class="status">
@@ -182,48 +226,7 @@
     </footer>
   </div>
 
-  <script>
-    let balance = 1500;
-    let online = false;
-
-    function updateStatus() {
-      const status = document.getElementById('netStatus');
-      if (online) {
-        status.textContent = 'Online & Synced';
-        status.className = 'online';
-      } else {
-        status.textContent = 'Offline Mode';
-        status.className = 'offline';
-      }
-    }
-
-    function sendMoney() {
-      if (balance < 100) return alert('Insufficient balance');
-      balance -= 100;
-      document.getElementById('balance').textContent = balance;
-      addTxn('Sent', 100);
-    }
-
-    function receiveMoney() {
-      balance += 200;
-      document.getElementById('balance').textContent = balance;
-      addTxn('Received', 200);
-    }
-
-    function syncWallet() {
-      online = !online;
-      updateStatus();
-      if (online) alert('Wallet synced successfully');
-    }
-
-    function addTxn(type, amount) {
-      const txn = document.createElement('div');
-      txn.className = 'txn';
-      txn.innerHTML = `<span>${type}</span><span>₹${amount}</span>`;
-      document.getElementById('txnList').prepend(txn);
-    }
-
-    updateStatus();
-  </script>
+  <script type="module" src="app.js"></script>
 </body>
+
 </html>
